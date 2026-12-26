@@ -1,0 +1,34 @@
+# Libraries and generated folders (they are recreated by run.bat)
+node_modules/
+/android/
+/ios/
+.expo/
+**/.gradle/
+dist/
+site/
+web-build/
+expo-env.d.ts
+
+# Logs of the scripts
+*-log.txt
+
+# The app installer made by run.bat (big, and made again at every build)
+*.apk
+*.aab
+
+# Real money data never goes to GitHub (startingData.json here is empty: Dayane's data lives only in her iPhone)
+Claude outputs/
+*.xlsx
+*.csv
+*.ofx
+finance-backup*.json
+
+# Keys and editor files
+*.keystore
+*.jks
+*.pem
+.env
+.env*.local
+.vscode/
+.DS_Store
+Thumbs.db

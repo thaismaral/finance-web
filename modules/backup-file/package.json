@@ -1,0 +1,6 @@
+{
+  "name": "backup-file",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chooses a backup file with Android's own file screen (Google Drive shows up there) and reads and writes it. The same as the Habit Check."
+}

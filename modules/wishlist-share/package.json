@@ -1,0 +1,6 @@
+{
+  "name": "wishlist-share",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lets the Wishlist app (and only it) read the month summary of Finance, to show what a purchase does to the month."
+}

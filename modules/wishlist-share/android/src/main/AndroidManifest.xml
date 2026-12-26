@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!--
+    Only apps signed with the same key as Finance (the Wishlist, built on the same computer)
+    get this permission. Any other app is refused by Android.
+  -->
+  <permission
+    android:name="com.dayane.finance.permission.READ_SUMMARY"
+    android:label="Ler o resumo do mês do Finance"
+    android:protectionLevel="signature" />
+
+  <application>
+    <!-- The month summary, for the Wishlist. Read only; nothing can be written through it. -->
+    <provider
+      android:name="expo.modules.wishlistshare.FinanceSummaryProvider"
+      android:authorities="com.dayane.finance.summary"
+      android:exported="true"
+      android:readPermission="com.dayane.finance.permission.READ_SUMMARY" />
+  </application>
+</manifest>

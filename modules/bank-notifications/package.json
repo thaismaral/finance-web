@@ -1,0 +1,6 @@
+{
+  "name": "bank-notifications",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reads the purchase notifications of the bank apps (Itaú, Nubank, Mercado Pago) on this phone, for the Finance app."
+}
