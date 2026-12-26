@@ -127,30 +127,36 @@ export const isWeb = Platform.OS === 'web';
 /**
  * Saves the backup as a file. On the iPhone it opens the share menu, where you choose Google Drive
  * (the Drive app, or "Salvar em Arquivos" → Google Drive). Where that menu doesn't exist, the file is downloaded.
- * Returns false when you closed the menu without saving.
+ * Returns 'cancelled' when you closed the menu without saving.
  */
-export async function saveBackupFile(now = new Date()): Promise<boolean> {
+export async function saveBackupFile(now = new Date()): Promise<'saved' | 'cancelled'> {
   const text = backupText(dataOf(useFinance.getState()), now);
-  const name = `finance-backup-${now.toISOString().slice(0, 10)}.json`;
-  const file = new File([text], name, { type: 'application/json' });
+  // A ".txt" file: the iPhone only shares some kinds of file, and plain text is one of them (JSON isn't).
+  const name = `finance-backup-${now.toISOString().slice(0, 10)}.txt`;
+  const file = new File([text], name, { type: 'text/plain' });
   const nav = typeof navigator !== 'undefined' ? (navigator as Navigator & { canShare?: (data: ShareData) => boolean }) : undefined;
-  try {
-    if (nav?.share && nav.canShare?.({ files: [file] })) {
+  let shared = false;
+  if (nav?.share && nav.canShare?.({ files: [file] })) {
+    try {
       await nav.share({ files: [file], title: 'Backup do Finance' });
-    } else {
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(file);
-      link.download = name;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+      shared = true;
+    } catch (error) {
+      // Closed the menu without saving.
+      if (error instanceof Error && error.name === 'AbortError') return 'cancelled';
+      // Any other problem: download the file instead (below).
     }
-  } catch {
-    return false; // closed the menu
+  }
+  if (!shared) {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   }
   useBackup.setState({ last: now.toISOString(), failed: false, changes: false });
-  return true;
+  return 'saved';
 }
 
 /** Asks for a backup file (from Arquivos → Google Drive) and opens it. Undefined if you gave up. */
@@ -158,7 +164,7 @@ export function pickBackupFile(): Promise<OpenedBackup | undefined> {
   return new Promise((resolve, reject) => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = 'application/json,.json';
+    input.accept = 'text/plain,.txt,application/json,.json';
     input.onchange = async () => {
       const chosen = input.files?.[0];
       if (!chosen) return resolve(undefined);

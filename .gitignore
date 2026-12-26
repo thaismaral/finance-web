@@ -22,6 +22,7 @@ Claude outputs/
 *.csv
 *.ofx
 finance-backup*.json
+finance-backup*.txt
 
 # Keys and editor files
 *.keystore

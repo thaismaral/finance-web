@@ -42,7 +42,7 @@ export default function BackupScreen() {
           </Panel>
           <View style={{ gap: 10 }}>
             <Button title="Salvar backup" icon="cloud" disabled={busy}
-              onPress={() => run(async () => { setMessage((await saveBackupFile()) ? 'Backup salvo.' : ''); })} />
+              onPress={() => run(async () => { setMessage((await saveBackupFile()) === 'saved' ? 'Backup salvo.' : 'O backup não foi salvo.'); })} />
             <Button title="Restaurar um backup" kind="secondary" icon="file" disabled={busy}
               onPress={() => run(async () => {
                 try {
